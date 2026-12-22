@@ -22,6 +22,20 @@ class QrReaderTest extends TestCase
 		$this->assertSame("Hello world!", $qrcode->text());
 	}
 
+	public function testKanjiSegment()
+	{
+		$image = __DIR__ . "/qrcodes/kanji.png";
+		$qrcode = new QrReader($image);
+		$this->assertSame("今度のバージョンでは文章の暗号化ができます。", $qrcode->text());
+	}
+
+	public function testHanziSegment()
+	{
+		$image = __DIR__ . "/qrcodes/hanzi.png";
+		$qrcode = new QrReader($image);
+		$this->assertSame("\x01\x10AD:SUB:阿;;", $qrcode->text());
+	}
+
 	public function testNoText()
 	{
 		$image = __DIR__ . "/qrcodes/empty.png";
