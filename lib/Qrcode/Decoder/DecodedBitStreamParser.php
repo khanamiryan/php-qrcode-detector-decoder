@@ -172,7 +172,7 @@ final class DecodedBitStreamParser
 
 		// Each character will require 2 bytes. Read the characters as 2-byte pairs
 		// and decode as GB2312 afterwards
-		$buffer = fill_array(0, 2 * $count, 0);
+		$buffer = [];
 		$offset = 0;
 		while ($count > 0) {
 			// Each 13 bits encodes a 2-byte character
@@ -190,7 +190,7 @@ final class DecodedBitStreamParser
 			$offset += 2;
 			$count--;
 		}
-		$result .= iconv('GB2312', 'UTF-8', implode($buffer));
+		$result .= iconv('GB2312', 'UTF-8', pack('C*', ...$buffer));
 	}
 
 	private static function decodeNumericSegment(
@@ -346,7 +346,7 @@ final class DecodedBitStreamParser
 
 		// Each character will require 2 bytes. Read the characters as 2-byte pairs
 		// and decode as Shift_JIS afterwards
-		$buffer = [0, 2 * $count, 0];
+		$buffer = [];
 		$offset = 0;
 		while ($count > 0) {
 			// Each 13 bits encodes a 2-byte character
@@ -366,7 +366,7 @@ final class DecodedBitStreamParser
 		}
 		// Shift_JIS may not be supported in some environments:
 
-		$result .= iconv('shift-jis', 'utf-8', implode($buffer));
+		$result .= iconv('shift-jis', 'utf-8', pack('C*', ...$buffer));
 	}
 
 	private function DecodedBitStreamParser(): void
